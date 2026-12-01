@@ -1,3 +1,20 @@
+{#
+Dashboards Store - Helping students, one dashboard at a time.
+Copyright (C) 2023  Sciance Inc.
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+#}
 {{ config(materialized="table") }}
 
 with
@@ -106,7 +123,8 @@ with
             and h.ref_empl = s.ref_empl
             and h.date_eff = s.date_eff
     ),
-    -- Regrouper les affectations qui désignent le même lieu jumelé avant de calculer sa part.
+    -- Regrouper les affectations qui désignent le même lieu jumelé avant de calculer
+    -- sa part.
     lieux_jumeles as (
         select
             l.matr,
@@ -126,7 +144,8 @@ with
                 end
             ) as valide
         from lieux l
-        left join {{ ref("eff_lieu_trav_to_lieu_jumele") }} m on m.lieu_trav = l.lieu_trav
+        left join
+            {{ ref("eff_lieu_trav_to_lieu_jumele") }} m on m.lieu_trav = l.lieu_trav
         group by
             l.matr,
             l.ref_empl,
