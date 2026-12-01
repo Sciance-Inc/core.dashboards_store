@@ -132,7 +132,7 @@ with
             l.corp_empl,
             l.valid_from,
             l.valid_until,
-            coalesce(m.lieu_jumele, l.lieu_trav) as lieu_jumele,
+            coalesce(m.lieu_jumele, 'Lieu jumelé non configuré') as lieu_jumele,
             sum(l.pct) as pct,
             min(
                 case
@@ -152,7 +152,7 @@ with
             l.corp_empl,
             l.valid_from,
             l.valid_until,
-            coalesce(m.lieu_jumele, l.lieu_trav)
+            coalesce(m.lieu_jumele, 'Lieu jumelé non configuré')
     ),
     -- Une part source invalide écarte toute la période, même après le jumelage.
     controles as (

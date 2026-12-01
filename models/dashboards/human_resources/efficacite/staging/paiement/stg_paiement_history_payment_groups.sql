@@ -43,7 +43,10 @@ select
     case
         when nullif(ltrim(rtrim(p.lieu_trav)), '') is null then 1 else 0
     end as sans_lieu_cheque,
-    coalesce(mp.lieu_jumele, nullif(ltrim(rtrim(p.lieu_trav)), '')) as lieu_jumele,
+    case
+        when nullif(ltrim(rtrim(p.lieu_trav)), '') is not null
+        then coalesce(mp.lieu_jumele, 'Lieu jumelé non configuré')
+    end as lieu_jumele,
 
     sum(p.nb_unit) as nb_unit,
     sum(p.mnt) as total_mnt_brut,
@@ -67,4 +70,7 @@ group by
     p.corp_empl,
 
     case when nullif(ltrim(rtrim(p.lieu_trav)), '') is null then 1 else 0 end,
-    coalesce(mp.lieu_jumele, nullif(ltrim(rtrim(p.lieu_trav)), ''))
+    case
+        when nullif(ltrim(rtrim(p.lieu_trav)), '') is not null
+        then coalesce(mp.lieu_jumele, 'Lieu jumelé non configuré')
+    end
