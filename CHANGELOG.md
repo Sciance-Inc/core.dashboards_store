@@ -2,6 +2,13 @@
 
 
 
+## v0.24.0+20261201 (2026-12-01)
+
+### Features
+
+* feat(efficacite): répartir les paiements sans lieu de travail (#136) ([`7c26591`](https://github.com/Sciance-Inc/core.dashboards_store/commit/7c2659121ccb3014a492b330f8b181a821e72bac))
+
+
 ## v0.23.5+20261103 (2026-11-03)
 
 ### Bug fixes
