@@ -43,6 +43,6 @@ select
         then 'Soutien'
         when corp_empl like ('5%')
         then 'Ressource matérielle'
-        else 'Autres'
+        else 'Non catégorisé'
     end as job_group_category
 from {{ ref("i_pai_tab_corp_empl") }} as src

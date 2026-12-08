@@ -34,11 +34,7 @@ with
 select
     m.job_group as corp_empl,
     m.job_group_description as descr_corp_empl,
-    case
-        when m.job_group_category = 'Autres'
-        then 'Non catégorisé'
-        else m.job_group_category
-    end as categorie,
+    m.job_group_category as categorie,
     cast(p.date_deb as date) as date_deb,
     cast(p.date_fin as date) as date_fin,
     case
