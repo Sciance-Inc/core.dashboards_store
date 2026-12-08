@@ -19,8 +19,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 with
     lieux_rh as (
-        select distinct lieu_trav, descr, don_loc_12
-        from {{ ref("i_pai_tab_lieu_trav") }}
+        select distinct lieu_trav, descr from {{ ref("i_pai_tab_lieu_trav") }}
     ),
 
     poste_affect as (select distinct lieu_trav from {{ ref("i_grh_poste_affect") }}),
