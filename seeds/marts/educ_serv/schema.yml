@@ -3,10 +3,12 @@ version: 2
 seeds:
   - name: indices_defavorisation_meq
     description: >-
-      Ministère de l’Éducation du Québec, Indices de défavorisation, 2025-2026,
-      https://www.donneesquebec.ca/recherche/dataset/indices-de-defavorisation
-      (CC BY 4.0). CSV primaire et secondaire réunis, colonnes renommées,
-      année de début et ordre ajoutés, noms retirés.
+      Ministère de l’Éducation du Québec, Indices de défavorisation des écoles publiques.
+      Éditions 2021-2022 à 2024-2025, tableaux publiés à deux décimales
+      (https://www.bibliotheque.assnat.qc.ca/DepotNumerique_v2/AffichageNotice.aspx?idn=105379).
+      Édition 2025-2026, CSV de Données Québec sous licence CC BY 4.0
+      (https://www.donneesquebec.ca/recherche/dataset/indices-de-defavorisation).
+      Primaire et secondaire réunis, colonnes renommées, année de début et ordre ajoutés, noms retirés.
     config:
       column_types:
         annee: int
