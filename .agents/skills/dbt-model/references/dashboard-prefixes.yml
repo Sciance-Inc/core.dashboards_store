@@ -1,0 +1,19 @@
+# Dashboard folder -> dbt prefix, without the trailing underscore.
+# effectif_css and efficacite share a historical prefix. Never reuse it for a new dashboard.
+absenteeism: abstsm
+chronic_absenteeism: cabstsm
+diplome: dip
+effectif_css: eff
+predictive_view_aggregated: prdctv_vw
+res_epreuves: rstep
+res_scolaires: resco
+suivi_resultats: srslt
+efficacite: eff
+emp_abs: emp_abs
+emp_actif: ema
+emp_conge: empcong
+parametres_rh: prmrh
+resignation: resignation
+retirement: rtmrt
+pevr: pevr
+anomalies: anml

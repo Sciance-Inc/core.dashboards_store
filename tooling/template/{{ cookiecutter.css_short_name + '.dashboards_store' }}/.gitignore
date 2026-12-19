@@ -1,3 +1,10 @@
 target/
 dbt_packages/
 logs/
+# Local links to the Core skills installed by dbt
+/.agents/skills/dashboard-install
+/.agents/skills/field-scout
+/.agents/skills/dbt-model
+/.agents/skills/pbit-create
+/.agents/skills/pbit-edit
+/.agents/skills/pbit-review

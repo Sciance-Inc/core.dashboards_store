@@ -1,0 +1,4 @@
+interface:
+  display_name: "PBIT Create"
+  short_description: "Create a dashboard from the Core template"
+  default_prompt: "Use $pbit-create to create a dashboard from the Core PBIT template and configure its dbt models."

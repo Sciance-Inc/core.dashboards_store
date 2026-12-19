@@ -1,0 +1,4 @@
+interface:
+  display_name: "PBIT Review"
+  short_description: "Review Power BI visuals, filters and data contracts"
+  default_prompt: "Use $pbit-review to review a PBIT against the Core layout and data conventions."

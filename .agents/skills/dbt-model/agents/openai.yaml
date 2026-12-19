@@ -1,0 +1,4 @@
+interface:
+  display_name: "dbt Model"
+  short_description: "Create and check dbt models and aliases"
+  default_prompt: "Use $dbt-model to create a dbt model following the Core conventions."

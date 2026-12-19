@@ -40,3 +40,7 @@ If this sentence does not make any sense at all, you schould go read the awsome 
 
 
 
+
+## Optional Core skills for Codex
+
+After `dbt deps`, run `python dbt_packages/core_dashboards_store/tooling/install_skills.py` from the CSS project root. See the [installation guide for Windows, Linux and older Core versions](https://github.com/Sciance-Inc/core.dashboards_store/blob/develop/tooling/install_skills.md).
