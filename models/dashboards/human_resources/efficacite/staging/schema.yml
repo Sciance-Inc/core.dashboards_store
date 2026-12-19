@@ -1,7 +1,7 @@
 version: 2
 models:
   - name: stg_eff_indices_besoin_custom
-    description: Indices supplémentaires du CSS, sans l’ACP.
+    description: IMSE et indices supplémentaires du CSS, sans l’ACP.
     columns:
       - name: lieu_jumele
         data_tests: [not_null]
@@ -15,3 +15,8 @@ models:
       - dbt_utils.not_accepted_values:
           column_name: "upper(trim(type_indice))"
           values: ["", "ACP"]
+  - name: stg_eff_imse
+    description: Rang décile IMSE maximal publié par lieu jumelé et année, tous ordres confondus.
+    data_tests:
+      - resolution:
+          combination_of_columns: [lieu_jumele, annee]

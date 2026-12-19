@@ -25,6 +25,10 @@ on-run-end:
 seeds:
   +tags: ["seeds"]
   core_dashboards_store:
+    marts:
+      educ_serv:
+        +tags: ["educ_serv", "mart_educ_serv"]
+        +schema: educ_serv_seeds
     common:
       +schema: common_seeds
     dashboards:

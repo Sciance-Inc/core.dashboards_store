@@ -33,6 +33,7 @@ models:
     dashboards:
       human_resources:
         efficacite:
+          +enabled: false  # Enable together with the Core dashboard.
           +tags: [human_resources, efficacite]
           +schema: dashboard_efficacite
     interfaces:

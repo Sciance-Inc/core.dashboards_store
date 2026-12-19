@@ -15,9 +15,5 @@ GNU Affero General Public License for more details.
 You should have received a copy of the GNU Affero General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #}
-select
-    cast(null as varchar(3)) as lieu_jumele,
-    cast(null as int) as annee,
-    cast(null as varchar(128)) as type_indice,
-    cast(null as int) as cohort_difficulty_score
-where 1 = 0
+select lieu_jumele, annee, type_indice, cohort_difficulty_score
+from {{ ref("stg_eff_imse") }}

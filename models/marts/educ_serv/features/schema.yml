@@ -41,3 +41,33 @@ models:
             - id_eco
             - annee
             - population
+  - name: fact_indices_defavorisation
+    description: Indices du MEQ par école GPI, année scolaire et ordre d’enseignement.
+    columns:
+      - name: id_eco
+        description: Identifiant de l’école GPI pour cette année.
+      - name: eco
+        description: Code local de l’école GPI.
+      - name: eco_off
+        description: Code officiel à six caractères du MEQ.
+      - name: code_css
+        description: Code du centre de services scolaire ou de la commission scolaire.
+      - name: annee
+        description: Année de début de l’année scolaire.
+      - name: ordre_ens
+        description: PRIM pour le primaire, SEC pour le secondaire.
+      - name: diffusion
+        description: NON si le MEQ ne publie ni les indices ni les effectifs.
+      - name: imse
+        description: Indice de milieu socio-économique.
+      - name: rang_imse
+        description: Rang décile de l’IMSE.
+      - name: sfr
+        description: Indice du seuil de faible revenu.
+      - name: rang_sfr
+        description: Rang décile du SFR.
+      - name: nb_eleves
+        description: Effectif publié par le MEQ pour cet ordre.
+    data_tests:
+      - resolution:
+          combination_of_columns: [id_eco, annee, ordre_ens]
