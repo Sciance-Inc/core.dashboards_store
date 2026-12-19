@@ -189,6 +189,35 @@ class TestSkills(unittest.TestCase):
             OPS / "patch_gabarit.py", candidate, candidate, error="in place"
         )
 
+    def test_shape_title_apostrophes(self):
+        sys.path.insert(0, str(ROOT / OPS))
+        self.addCleanup(sys.path.pop, 0)
+        from validate_pbit import inventory
+
+        source = ROOT / GABARIT
+        for old, new, expected in [
+            ("H1 Section", "L'école", "'L''école'"),
+            ("L'école", "L'avis de l'école", "'L''avis de l''école'"),
+        ]:
+            candidate = self.temp / f"{new}.pbit"
+            self.run_script(
+                OPS / "patch_gabarit.py",
+                source,
+                candidate,
+                "--replace-text",
+                f"{old}={new}",
+            )
+            titles = [
+                obj["properties"]["text"]["expr"]["Literal"]["Value"]
+                for cfg in inventory(candidate)["visuals"].values()
+                for obj in cfg.get("singleVisual", {})
+                .get("objects", {})
+                .get("text", [])
+                if "text" in obj.get("properties", {})
+            ]
+            self.assertIn(expected, titles)
+            source = candidate
+
     def test_broken_sync(self):
         sys.path.insert(0, str(ROOT / OPS))
         self.addCleanup(sys.path.pop, 0)
