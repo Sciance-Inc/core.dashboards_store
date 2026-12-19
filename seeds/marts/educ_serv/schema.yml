@@ -1,0 +1,49 @@
+version: 2
+
+seeds:
+  - name: indices_defavorisation_meq
+    description: >-
+      Ministère de l’Éducation du Québec, Indices de défavorisation des écoles publiques.
+      Éditions 2021-2022 à 2024-2025, tableaux publiés à deux décimales
+      (https://www.bibliotheque.assnat.qc.ca/DepotNumerique_v2/AffichageNotice.aspx?idn=105379).
+      Édition 2025-2026, CSV de Données Québec sous licence CC BY 4.0
+      (https://www.donneesquebec.ca/recherche/dataset/indices-de-defavorisation).
+      Primaire et secondaire réunis, colonnes renommées, année de début et ordre ajoutés, noms retirés.
+    config:
+      column_types:
+        annee: int
+        code_css: varchar(6)
+        eco_off: varchar(6)
+        ordre_ens: varchar(4)
+        diffusion: varchar(3)
+        imse: float
+        rang_imse: int
+        sfr: float
+        rang_sfr: int
+        nb_eleves: int
+    data_tests:
+      - resolution:
+          combination_of_columns: [annee, eco_off, ordre_ens]
+      - dbt_utils.expression_is_true:
+          name: indices_meq_diffusion_valide
+          # SQL Server requires named columns in the test view.
+          config:
+            store_failures: true
+          expression: >-
+            (diffusion = 'OUI' and rang_imse is not null and rang_imse between 1 and 10
+             and rang_sfr is not null and rang_sfr between 1 and 10
+             and imse is not null and sfr is not null and nb_eleves is not null)
+            or (diffusion = 'NON' and rang_imse is null and rang_sfr is null
+                and imse is null and sfr is null and nb_eleves is null)
+    columns:
+      - name: annee
+        data_tests: [not_null]
+      - name: eco_off
+        data_tests: [not_null]
+      - name: ordre_ens
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: [PRIM, SEC]
+      - name: diffusion
+        data_tests: [not_null]

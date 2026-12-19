@@ -2,8 +2,10 @@ version: 2
 models:
   - name: eff_report_ecart
     description: |-
-      Table de rapport qui contient les paiements bruts agrégés des employés.
+      Écarts de réussite avec les écoles comparables.
     columns:
+      - name: type_indice
+        description: Indice de besoin utilisé pour la comparaison.
       - name: filter_key
         description: |-
           Clé de filtre pour la liaison entre cette table et la table de filtre.
@@ -24,6 +26,7 @@ models:
           L'écart entre le taux de réussite et le taux_moyen_pondere_voisins
     config:
       column_types:
+        type_indice: varchar(128)
         filter_key: nvarchar(128)
         taux_reussite: decimal(5,4)
         taux_moyen_voisins: nvarchar(12)
@@ -33,11 +36,14 @@ models:
     tests:
       - resolution:
           combination_of_columns:
+            - type_indice
             - filter_key
   - name: eff_report_neighbour
     description: |-
       Table de rapport qui contient les écoles voisines utilisées pour la comparaison.
     columns:
+      - name: type_indice
+        description: Indice de besoin utilisé pour la comparaison.
       - name: filter_key
         description: |-
           La clé de filtre pour joindre cette table et la table de filtre
@@ -64,6 +70,7 @@ models:
           La clé de filtre du côté de l'école voisine.
     config:
       column_types:
+        type_indice: varchar(128)
         filter_key: nvarchar(128)
         taux_reussite: decimal(5,4)
         cohort_difficulty_score: int
@@ -75,6 +82,7 @@ models:
     tests:
       - resolution:
           combination_of_columns:
+            - type_indice
             - filter_key
             - source
             - category_join_key
@@ -149,8 +157,10 @@ models:
             - stat_eng
   - name: eff_report_perf_ecole
     description: |-
-      Table de rapport qui contient les paiements bruts agrégés des employés.
+      Indicateurs de performance par école, année et indice de besoin.
     columns:
+      - name: type_indice
+        description: Indice de besoin utilisé pour la comparaison.
       - name: filter_key
         description: |-
           La clé de filtre qui lie cette table et la table de filtre
@@ -171,6 +181,7 @@ models:
           Le ratio du nombre d'heures allouées par élève.
     config:
       column_types:
+        type_indice: varchar(128)
         filter_key: nvarchar(128)
         total_hrs_brut: float
         taux_reussite: decimal(5,4)
@@ -179,4 +190,10 @@ models:
     tests:
       - resolution:
           combination_of_columns:
+            - type_indice
             - filter_key
+  - name: eff_report_indices_besoin
+    description: Indices disponibles pour le segment Power BI.
+    columns:
+      - name: type_indice
+        data_tests: [not_null, unique]
