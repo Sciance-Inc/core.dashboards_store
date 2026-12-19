@@ -1,0 +1,17 @@
+version: 2
+models:
+  - name: stg_eff_indices_besoin_custom
+    description: Indices supplémentaires du CSS, sans l’ACP.
+    columns:
+      - name: lieu_jumele
+        data_tests: [not_null]
+      - name: annee
+        data_tests: [not_null]
+      - name: type_indice
+        data_tests: [not_null]
+      - name: cohort_difficulty_score
+        data_tests: [not_null]
+    data_tests:
+      - dbt_utils.not_accepted_values:
+          column_name: "upper(trim(type_indice))"
+          values: ["", "ACP"]

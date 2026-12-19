@@ -105,3 +105,8 @@ models:
           combination_of_columns:
             - annee
             - lieu_jumele
+  - name: eff_fact_indices_besoin
+    description: Scores de l’ACP et des indices supplémentaires.
+    data_tests:
+      - resolution:
+          combination_of_columns: [lieu_jumele, annee, type_indice]

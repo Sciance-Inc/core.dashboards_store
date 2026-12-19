@@ -15,20 +15,19 @@ GNU Affero General Public License for more details.
 You should have received a copy of the GNU Affero General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #}
--- TODO : REPLACE NEIGHBOUR_LIEU_JUMELE WITH INSITUTION FRIENDLY NAME  BEFORE TGE
--- UNION (TO REPLACE EFF_FACT_ECART_NEIGHBOOR)
 with
     base as (
         select
             {{ dbt_utils.generate_surrogate_key(["src.annee", "src.lieu_jumele"]) }}
             as filter_key,
+            src.type_indice,
             -- Source school
             jml.nom_lieu_jumele,
             src.taux_reussite,
             src.cohort_difficulty_score,
             src.nb_totaux_eleve,
             src.ratio_heure_ele,
-            -- Comparable
+            src.neighbour_lieu_jumele,
             jml_neighbour.nom_lieu_jumele as neighbour_nom_lieu_jumele,
             src.neighbour_taux_reussite,
             src.neighbour_cohorte_difficulty_score,
@@ -51,6 +50,7 @@ with
 
 select
     filter_key,
+    type_indice,
     max(taux_reussite) as taux_reussite,
     max(cohort_difficulty_score) as cohort_difficulty_score,
     max(nb_totaux_eleve) as nb_totaux_eleve,
@@ -59,15 +59,17 @@ select
     concat('(Source) - ', max(nom_lieu_jumele)) as target_nom_lieu_jumele,
     max(filter_key) as category_join_key
 from base
-group by filter_key
-union
+group by filter_key, type_indice
+union all
 select
     filter_key,
+    type_indice,
     neighbour_taux_reussite,
     neighbour_cohorte_difficulty_score,
     neighbour_nb_totaux_eleve,
     neighbour_ratio_heure_ele,
     'neighbour' as source,
     concat('(Comparable) - ', neighbour_nom_lieu_jumele) as target_nom_lieu_jumele,
-    category_join_key as category_join_key
+    category_join_key
 from base
+where neighbour_lieu_jumele is not null

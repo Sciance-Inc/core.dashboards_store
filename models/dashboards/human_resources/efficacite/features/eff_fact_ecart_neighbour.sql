@@ -21,6 +21,7 @@ with
             eco.lieu_jumele,
             jml.categorie_lieu_jumele,
             annee,
+            eco.type_indice,
             cast(taux_reussite as float) as taux_reussite,
             cast(cohort_difficulty_score as float) as cds,
             cast(ratio_heure_ele as float) as rhe,
@@ -42,6 +43,7 @@ with
         select
             a.lieu_jumele,
             a.annee,
+            a.type_indice,
             a.taux_reussite,
             a.cds as cohort_difficulty_score,
             a.rhe as ratio_heure_ele,
@@ -70,6 +72,7 @@ with
                 from base as b
                 where
                     b.annee = a.annee
+                    and b.type_indice = a.type_indice
                     and b.lieu_jumele <> a.lieu_jumele
                     and b.categorie_lieu_jumele = a.categorie_lieu_jumele  -- Only compare schools belonging to the same category
                     and (a.vnorm > 0 and b.vnorm > 0)
@@ -85,6 +88,7 @@ with
 select
     lieu_jumele,
     annee,
+    type_indice,
     taux_reussite,
     cohort_difficulty_score,
     ratio_heure_ele,

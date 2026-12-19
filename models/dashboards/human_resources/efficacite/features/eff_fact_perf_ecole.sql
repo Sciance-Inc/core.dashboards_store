@@ -39,21 +39,21 @@ with
     ),
 
     score_diff as (
-        select lieu_jumele, annee, cohort_difficulty_score
-        from {{ ref("eff_fact_coef_difficulte") }}
+        select lieu_jumele, annee, type_indice, cohort_difficulty_score
+        from {{ ref("eff_fact_indices_besoin") }}
     ),
 
     spine as (
-        select distinct lieu_jumele, annee
+        select lieu_jumele, annee, 'ACP' as type_indice
         from paiement
         union
-        select distinct lieu_jumele, annee
+        select lieu_jumele, annee, 'ACP' as type_indice
         from n_pupils
         union
-        select distinct lieu_jumele, annee
+        select lieu_jumele, annee, 'ACP' as type_indice
         from res_ele
         union
-        select distinct lieu_jumele, annee
+        select lieu_jumele, annee, type_indice
         from score_diff
     ),
 
@@ -66,9 +66,10 @@ with
             p.hrs_remunere,
             -- n student
             n.n_pupils,
-            -- res 
+            -- res
             r.taux_reussite,
-            -- score 
+            -- score
+            spi.type_indice,
             s.cohort_difficulty_score
         from spine as spi
         left join
@@ -78,7 +79,10 @@ with
         left join
             res_ele as r on spi.lieu_jumele = r.lieu_jumele and spi.annee = r.annee
         left join
-            score_diff as s on spi.lieu_jumele = s.lieu_jumele and spi.annee = s.annee
+            score_diff as s
+            on spi.lieu_jumele = s.lieu_jumele
+            and spi.annee = s.annee
+            and spi.type_indice = s.type_indice
         join
             {{ ref("eff_reporting_configuration") }} as config
             on spi.lieu_jumele = config.lieu_jumele
@@ -92,11 +96,12 @@ with
 select
     lieu_jumele,
     annee,
+    type_indice,
     -- Raw metrics
     hrs_remunere,
     n_pupils as nb_totaux_eleve,
     taux_reussite,
     cohort_difficulty_score,
-    -- augmented 
+    -- augmented
     round(hrs_remunere * 1.0 / nullif(n_pupils, 0), 2) as ratio_heure_ele
 from metrics_raw
