@@ -1,0 +1,4 @@
+interface:
+  display_name: "PBIT Edit"
+  short_description: "Inspect, edit and validate Power BI templates"
+  default_prompt: "Use $pbit-edit to edit a PBIT and check for regressions against the original."

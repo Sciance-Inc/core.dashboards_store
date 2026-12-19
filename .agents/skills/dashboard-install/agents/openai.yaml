@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dashboard Install"
+  short_description: "Déployer un tableau Core dans un CSS"
+  default_prompt: "Use $dashboard-install to configure an existing dashboard in this CSS, prepare seeds and adapters, and validate its deployment."

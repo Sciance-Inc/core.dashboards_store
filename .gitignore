@@ -8,3 +8,5 @@ logs/
 .python-version
 .codex
 .serena/
+
+__pycache__/

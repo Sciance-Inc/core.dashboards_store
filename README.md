@@ -50,3 +50,7 @@ Let's talk data :)
   <br /><br />
   <img src="tooling/readme/image.png" width="60%" />
 </div>
+
+## Codex skills
+
+See the [Core skills](AGENTS.md) and the [CSS installation guide](tooling/install_skills.md).

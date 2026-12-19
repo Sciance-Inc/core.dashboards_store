@@ -1,0 +1,4 @@
+interface:
+  display_name: "Field Scout"
+  short_description: "Find fields by business term, model or join key"
+  default_prompt: "Use $field-scout to find the field for a business term and verify its source, grain and join keys."
