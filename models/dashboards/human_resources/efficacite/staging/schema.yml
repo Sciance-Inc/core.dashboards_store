@@ -1,6 +1,6 @@
 version: 2
 models:
-  - name: stg_eff_indices_besoin_custom
+  - name: stg_eff_indices_besoin_extension
     description: IMSE et indices supplémentaires du CSS, sans l’ACP.
     columns:
       - name: lieu_jumele

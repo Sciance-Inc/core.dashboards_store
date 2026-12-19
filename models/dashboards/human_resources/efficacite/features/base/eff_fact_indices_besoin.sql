@@ -19,4 +19,4 @@ select lieu_jumele, annee, 'ACP' as type_indice, cohort_difficulty_score
 from {{ ref("eff_fact_coef_difficulte") }}
 union all
 select lieu_jumele, annee, type_indice, cohort_difficulty_score
-from {{ ref("stg_eff_indices_besoin_custom") }}
+from {{ ref("stg_eff_indices_besoin_extension") }}

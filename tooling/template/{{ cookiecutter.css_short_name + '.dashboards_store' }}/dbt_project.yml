@@ -51,7 +51,7 @@ models:
         efficacite:
           +enabled: false
           staging:
-            stg_eff_indices_besoin_custom:
+            stg_eff_indices_besoin_extension:
               +enabled: false
         emp_conge:
           +enabled: False
