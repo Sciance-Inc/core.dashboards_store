@@ -144,6 +144,10 @@ def set_position(
             container[key] = container[key] + delta
 
 
+def text_literal(text: str) -> str:
+    return "'" + text.replace("'", "''") + "'"
+
+
 def replace_text_in_visual(config: dict[str, Any], old: str, new: str) -> int:
     single = config.get("singleVisual") or {}
     changed = 0
@@ -159,11 +163,8 @@ def replace_text_in_visual(config: dict[str, Any], old: str, new: str) -> int:
         literal = (
             obj.get("properties", {}).get("text", {}).get("expr", {}).get("Literal", {})
         )
-        value = literal.get("Value")
-        needle = f"'{old}'"
-        replacement = f"'{new}'"
-        if value == needle:
-            literal["Value"] = replacement
+        if literal.get("Value") == text_literal(old):
+            literal["Value"] = text_literal(new)
             changed += 1
     return changed
 
