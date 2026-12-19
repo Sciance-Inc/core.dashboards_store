@@ -21,6 +21,7 @@ with
         select
             lieu_jumele,
             annee,
+            type_indice,
             max(taux_reussite) as taux_reussite,  -- Dummy aggregation
             -- Compute the average success rate for the 3 closer schools
             avg(neighbour_taux_reussite) as taux_moyen_voisins,
@@ -29,11 +30,12 @@ with
             sum(neighbour_taux_reussite * cos_sim)
             / nullif(sum(cos_sim), 0.0) as taux_moyen_pondere_voisins
         from {{ ref("eff_fact_ecart_neighbour") }}
-        group by lieu_jumele, annee
+        group by lieu_jumele, annee, type_indice
     )
 
 select
     {{ dbt_utils.generate_surrogate_key(["annee", "lieu_jumele"]) }} as filter_key,
+    type_indice,
     taux_reussite,
     taux_moyen_voisins,
     taux_moyen_pondere_voisins,

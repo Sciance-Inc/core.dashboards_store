@@ -30,6 +30,12 @@ models:
 {% endraw %}
   {{ cookiecutter.css_short_name + '_dashboards_store' }}:
     +materialized: table  # The default materialization for all models in this project
+    dashboards:
+      human_resources:
+        efficacite:
+          +enabled: false  # Enable together with the Core dashboard.
+          +tags: [human_resources, efficacite]
+          +schema: dashboard_efficacite
     interfaces:
       +materialized: ephemeral  # Interface's data schould not be duplicated
   
@@ -42,6 +48,11 @@ models:
 
     dashboards:
       human_resources:
+        efficacite:
+          +enabled: false
+          staging:
+            stg_eff_indices_besoin_custom:
+              +enabled: false
         emp_conge:
           +enabled: False
         emp_actif:
