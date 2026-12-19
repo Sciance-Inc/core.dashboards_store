@@ -1,4 +1,4 @@
 packages:
   #- local: ../core.data.store
   - git: git@github.com:Sciance-Inc/core.dashboards_store.git
-    revision: c9a96e0fa5c8d8dd2892d7d02eb08ce2dc01c6d6
+    revision: v0.25.0+20261219
